@@ -1,0 +1,52 @@
+.bubble-container {
+    border-color: rgba(220, 53, 69, 0.3) !important;
+    position: relative;
+    width: 50%;
+    max-width: none;
+    min-height: 250vh;
+}
+
+.bubble-container > .card {
+    width: 200px;
+    border-radius: 15px;
+    background-color: #eee;
+}
+
+.bubble-container h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.floating-left {
+    position: fixed;
+    top: 40px;
+    left: 35px;
+    z-index: 2;
+}
+
+.counter-bubble {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sticky-bubble {
+    position: sticky;
+    top: 0;
+    margin-top: 215px;
+    z-index: 1;
+}
+
+.leaning-right {
+    position: relative;
+    left: 50%;
+    margin-top: 25px;
+}
+
+.bottom-right {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
