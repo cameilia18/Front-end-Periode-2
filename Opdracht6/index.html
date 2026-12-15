@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteBeat — Responsive Grid</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "nav"
+        "hero"
+        "categories"
+        "products"
+        "footer";
+      gap: 12px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 12px;
+      background: #f5f5ef;
+      color: #17212b;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      grid-area: header;
+      background: #dce8f0;
+    }
+
+    nav {
+      grid-area: nav;
+      background: #e8ecf0;
+    }
+
+    section {
+      grid-area: hero;
+      background: #fae7e2;
+    }
+
+    aside {
+      grid-area: categories;
+      background: #e8ecf0;
+    }
+
+    main {
+      grid-area: products;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-content: start;
+      background: white;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #1c374a;
+      color: white;
+    }
+
+    header,
+    nav,
+    section,
+    aside,
+    main,
+    footer {
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    main > h2 {
+      grid-column: 1 / -1;
+    }
+
+    nav a {
+      display: inline-block;
+      margin-right: 16px;
+      color: #17212b;
+    }
+
+    .product {
+      display: grid;
+      place-items: center;
+      min-height: 140px;
+      padding: 20px;
+      border-radius: 6px;
+      background: #dce8f0;
+    }
+
+    .product:nth-of-type(even) {
+      background: #e8ecf0;
+    }
+
+    .product:nth-of-type(3n) {
+      background: #fae7e2;
+    }
+
+    /* Tablet: twee producten per rij. */
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "nav"
+          "hero"
+          "categories"
+          "products"
+          "footer";
+      }
+
+      main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobiel: één product per rij. */
+    @media (max-width: 600px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Desktop: categorieën links en drie producten per rij. */
+    @media (min-width: 901px) {
+      body {
+        grid-template-columns: 180px minmax(0, 1fr);
+        grid-template-areas:
+          "header header"
+          "nav nav"
+          "hero hero"
+          "categories products"
+          "footer footer";
+      }
+
+      main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="home">
+    <h1>ByteBeat layout</h1>
+  </header>
+
+  <nav aria-label="Hoofdnavigatie">
+    <a href="#home">Home</a>
+    <a href="#producten">Producten</a>
+    <a href="#footer">Contact</a>
+  </nav>
+
+  <section>
+    <strong>Black Friday banner</strong>
+    <p>Bekijk onze aanbiedingen.</p>
+  </section>
+
+  <aside>
+    <h2>Categorieën</h2>
+    <p>Processors<br>Videokaarten<br>Monitoren</p>
+  </aside>
+
+  <main id="producten">
+    <h2>Producten</h2>
+    <article class="product">Product 1</article>
+    <article class="product">Product 2</article>
+    <article class="product">Product 3</article>
+    <article class="product">Product 4</article>
+    <article class="product">Product 5</article>
+    <article class="product">Product 6</article>
+  </main>
+
+  <footer id="footer">
+    Footer · ByteBeat Hardware
+  </footer>
+</body>
+</html>
